@@ -26,6 +26,7 @@ urlpatterns = [
     path("api/rainfall/", include("rainfall.urls")),
     path("api/birthdeath/", include("birthdeath.urls")),
     path("api/agriculture/", include("agriculture.urls")),
+    path("api/crop-dashboard/", include("crops.urls")),
     path("api/literacy/", include("literacy.urls")),
     path("api/education/", include("education.urls")),
     path("api/ev/", include("ev.urls")),

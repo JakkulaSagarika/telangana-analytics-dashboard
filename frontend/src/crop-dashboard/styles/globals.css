@@ -1,0 +1,2091 @@
+/* ==========================================
+   GLOBAL RESET
+========================================== */
+
+.crop-dashboard-root, .crop-dashboard-root *, .crop-dashboard-root::before, .crop-dashboard-root *::before, .crop-dashboard-root::after, .crop-dashboard-root *::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+.crop-dashboard-root{
+    width:100%;
+    height:100%;
+}
+
+.crop-dashboard-root{
+    font-family:"Inter",sans-serif;
+    background:#06111f;
+    color:#e8fbff;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+.crop-dashboard-root img{
+    max-width:100%;
+    display:block;
+}
+
+.crop-dashboard-root, .crop-dashboard-root *{
+    -webkit-tap-highlight-color:transparent;
+}
+
+
+/* ==========================================
+   DASHBOARD
+========================================== */
+
+.crop-dashboard-root .header-title{
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.crop-dashboard-root .header-subtitle{
+    margin-top: 5px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.crop-dashboard-root .header-controls{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.crop-dashboard-root .header-crop-selector{
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: #0f172a;
+    color: #fff;
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.crop-dashboard-root .header-status{
+    color: #22c55e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.crop-dashboard-root .live-dot{
+    margin-right: 5px;
+}
+
+.crop-dashboard-root .header-updated{
+    color: #94a3b8;
+    font-size: 12px;
+}
+.crop-dashboard-root .dashboard-header{
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    margin-bottom: 4px;
+    border-radius: 14px;
+    background: linear-gradient(
+        145deg,
+        rgba(0, 229, 255, 0.08),
+        rgba(8, 24, 40, 0.65)
+    );
+    border: 1px solid rgba(0, 229, 255, 0.18);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.crop-dashboard-root .header-title{
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.crop-dashboard-root .header-subtitle{
+    margin-top: 5px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.crop-dashboard-root .header-controls{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.crop-dashboard-root .header-crop-selector{
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: #0f172a;
+    color: #fff;
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.crop-dashboard-root .header-status{
+    color: #22c55e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.crop-dashboard-root .live-dot{
+    margin-right: 5px;
+}
+
+.crop-dashboard-root .header-updated{
+    color: #94a3b8;
+    font-size: 12px;
+}
+.crop-dashboard-root .crop-dashboard-layout{
+    width:100%;
+    min-height:100vh;
+    height:auto;
+
+    display:grid;
+
+    grid-template-columns:260px minmax(0,1fr) 360px;
+    grid-template-rows:auto minmax(500px,auto) auto auto auto;
+
+    grid-template-areas:
+        "header header header"
+        "left center right"
+        "summary summary summary"
+        "historical historical historical"
+        "bottom bottom bottom";
+
+    gap:16px;
+
+    padding:16px;
+    padding-bottom:10px;
+
+    overflow-x:hidden;
+    overflow-y:auto;
+
+    background:
+        radial-gradient(
+            circle at 50% -20%,
+            rgba(0,229,255,.12),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #030914 0%,
+            #061525 55%,
+            #071a2b 100%
+        );
+}
+
+
+/* ==========================================
+   GRID
+========================================== */
+
+.crop-dashboard-root .left-panel{
+    grid-area: left;
+
+    min-width: 0;
+    min-height: 0;
+
+    height: 100%;
+
+    overflow: hidden;
+}
+
+.crop-dashboard-root .center-panel{
+    grid-area: center;
+
+    min-width: 0;
+    min-height: 0;
+
+    height: 100%;
+
+    display: flex;
+    overflow: hidden;
+}
+
+.crop-dashboard-root .right-panel{
+    grid-area: right;
+
+    min-width: 0;
+    min-height: 0;
+
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+.crop-dashboard-root .bottom-panel{
+    grid-area:bottom;
+
+    min-width:0;
+    min-height:0;
+
+    height:100%;
+
+    overflow:hidden;
+}
+
+.crop-dashboard-root .bottom-panel .panel{
+    width:100%;
+    height:100%;
+    min-height:0;
+
+    overflow:hidden;
+}
+
+
+/* ==========================================
+   PANEL
+========================================== */
+
+.crop-dashboard-root .panel{
+    width:100%;
+    min-height:100%;
+
+    display:flex;
+    flex-direction:column;
+
+    padding:24px;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(13,31,48,.78),
+            rgba(7,20,34,.72)
+        );
+
+    border:1px solid rgba(0,229,255,.20);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    box-shadow:
+        0 14px 35px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.035),
+        0 0 20px rgba(0,229,255,.06);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+}
+
+.crop-dashboard-root .panel:hover{
+    transform:translateY(-2px);
+
+    border-color:rgba(0,229,255,.32);
+
+    box-shadow:
+        0 18px 40px rgba(0,0,0,.42),
+        inset 0 1px 0 rgba(255,255,255,.04),
+        0 0 28px rgba(0,229,255,.10);
+}
+
+.crop-dashboard-root .panel h2{
+    margin-bottom:20px;
+
+    color:#7ff7ff;
+
+    font-size:19px;
+
+    font-weight:700;
+
+    letter-spacing:.6px;
+
+    text-shadow:
+        0 0 8px rgba(0,229,255,.55);
+}
+
+.crop-dashboard-root .panel-content{
+    flex:1;
+
+    display:flex;
+    flex-direction:column;
+
+    min-height:0;
+
+    overflow:visible;
+}
+
+
+
+/* ==========================================
+   KPI
+========================================== */
+
+.crop-dashboard-root .kpi-container{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    padding-bottom: 10px;
+}
+
+.crop-dashboard-root .analytics-container{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    min-height:0;
+    padding-bottom:20px;
+}
+
+.crop-dashboard-root .analytics-container::-webkit-scrollbar, .crop-dashboard-root .kpi-container::-webkit-scrollbar{
+    display: none;
+}
+
+.crop-dashboard-root .kpi-card{
+    padding: 16px 18px;
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0, 229, 255, 0.08),
+            rgba(8, 24, 40, 0.65)
+        );
+
+    border: 1px solid rgba(0, 229, 255, 0.18);
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.crop-dashboard-root .kpi-card:hover{
+    transform: translateY(-3px);
+
+    border-color: rgba(0, 229, 255, 0.35);
+
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.3),
+        0 0 22px rgba(0, 229, 255, 0.14);
+}
+
+.crop-dashboard-root .kpi-card-header{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.crop-dashboard-root .kpi-icon{
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(0, 229, 255, 0.1);
+    border: 1px solid rgba(0, 229, 255, 0.25);
+
+    color: #00e5ff;
+    font-size: 16px;
+
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.12);
+}
+
+.crop-dashboard-root .kpi-title{
+    color: #a9dce3;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.crop-dashboard-root .kpi-value{
+    margin-top: 16px;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    color: #00e5ff;
+
+    text-shadow:
+        0 0 12px rgba(0, 229, 255, 0.55);
+}
+
+.crop-dashboard-root .kpi-subtitle{
+    margin-top: 4px;
+
+    color: #7899a3;
+
+    font-size: 12px;
+}
+
+
+
+
+/* ==========================================
+   ANALYTICS
+========================================== */
+
+.crop-dashboard-root .analytics-card{
+    padding:12px 14px;
+
+    min-height:0;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    border-radius:14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0,229,255,.075),
+            rgba(8,24,40,.68)
+        );
+
+    border:1px solid rgba(0,229,255,.18);
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.22),
+        inset 0 1px 0 rgba(255,255,255,.035);
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.crop-dashboard-root .analytics-card:hover{
+    transform:translateY(-2px);
+
+    border-color:rgba(0,229,255,.35);
+
+    box-shadow:
+        0 12px 26px rgba(0,0,0,.30),
+        0 0 22px rgba(0,229,255,.12);
+}
+
+.crop-dashboard-root .analytics-card h3{
+    margin-bottom:7px;
+
+    color:#8fbfc8;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:1.2px;
+
+    text-transform:uppercase;
+}
+
+.crop-dashboard-root .analytics-value{
+    font-size:20px;
+
+    font-weight:800;
+
+    color:#00e5ff;
+
+    text-shadow:
+        0 0 10px rgba(0,229,255,.48);
+}
+
+.crop-dashboard-root .analytics-content{
+    width:100%;
+    min-width:0;
+    min-height:0;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+
+    overflow:hidden;
+}
+.crop-dashboard-root .analytics-highlight{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.crop-dashboard-root .analytics-highlight strong{
+    color:#00e5ff;
+
+    font-size:18px;
+    font-weight:800;
+
+    text-shadow:
+        0 0 10px rgba(0,229,255,.45);
+}
+
+.crop-dashboard-root .analytics-highlight span{
+    color:#8faeb6;
+
+    font-size:11px;
+    font-weight:500;
+}
+
+.crop-dashboard-root .status-live strong{
+    color:#39ff88;
+
+    text-shadow:
+        0 0 10px rgba(57,255,136,.40);
+}
+
+.crop-dashboard-root .status-live span{
+    color:#8faeb6;
+}
+
+
+/* ==========================================
+   TOP 10 DISTRICTS
+========================================== */
+
+.crop-dashboard-root .crop-leaderboard{
+    width:100%;
+}
+
+.crop-dashboard-root .leaderboard-title{
+    margin-bottom:12px;
+
+    color:#8ff8ff;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    letter-spacing:.4px;
+}
+
+.crop-dashboard-root .leaderboard-list{
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    width:100%;
+}
+
+.crop-dashboard-root .leaderboard-row{
+    display:grid;
+
+    grid-template-columns:26px minmax(0,1fr) auto;
+
+    align-items:center;
+
+    gap:9px;
+
+    min-height:34px;
+}
+
+.crop-dashboard-root .leaderboard-rank{
+    width:24px;
+    height:24px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:7px;
+
+    background:rgba(0,229,255,.10);
+
+    border:1px solid rgba(0,229,255,.20);
+
+    color:#00e5ff;
+
+    font-size:11px;
+
+    font-weight:800;
+}
+
+.crop-dashboard-root .leaderboard-district{
+    min-width:0;
+}
+
+.crop-dashboard-root .leaderboard-name{
+    margin-bottom:4px;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+    white-space:nowrap;
+
+    color:#e8fbff;
+
+    font-size:11px;
+
+    font-weight:600;
+}
+
+.crop-dashboard-root .leaderboard-bar-track{
+    width:100%;
+    height:5px;
+
+    overflow:hidden;
+
+    border-radius:10px;
+
+    background:rgba(255,255,255,.06);
+}
+
+.crop-dashboard-root .leaderboard-bar{
+    height:100%;
+
+    border-radius:10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #00a8c7,
+            #00e5ff
+        );
+
+    box-shadow:
+        0 0 8px rgba(0,229,255,.35);
+
+    transition:width .5s ease;
+}
+
+.crop-dashboard-root .leaderboard-value{
+    min-width:58px;
+
+    text-align:right;
+
+    color:#00e5ff;
+
+    font-size:10px;
+
+    font-weight:700;
+}
+
+.crop-dashboard-root .leaderboard-state{
+    padding:18px 0;
+
+    text-align:center;
+
+    color:#7899a3;
+
+    font-size:12px;
+}
+
+
+/* ==========================================
+   CROP FLOW
+========================================== */
+
+.crop-dashboard-root .crop-flow-chart{
+    width:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    min-height:0;
+}
+
+.crop-dashboard-root .flow-chart-header{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:10px;
+
+    margin-bottom:5px;
+}
+
+.crop-dashboard-root .flow-chart-header h3{
+    color:#8ff8ff;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    letter-spacing:.4px;
+}
+
+.crop-dashboard-root .flow-chart-header span{
+    color:#7899a3;
+
+    font-size:10px;
+
+    white-space:nowrap;
+}
+
+.crop-dashboard-root .flow-chart-container{
+    width:100%;
+    height:220px;
+    min-height:0;
+
+    overflow:hidden;
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0,229,255,.035),
+            rgba(8,24,40,.28)
+        );
+}
+
+.crop-dashboard-root .flow-chart-state{
+    min-height:100px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#7899a3;
+
+    font-size:12px;
+
+    text-align:center;
+}
+
+
+/* ==========================================
+   MAP
+========================================== */
+
+.crop-dashboard-root .center-panel .panel{
+    display:flex;
+    flex-direction:column;
+}
+
+.crop-dashboard-root .map-container{
+    flex:1;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    min-height:0;
+max-height:none;
+
+    padding:8px;
+}
+
+.crop-dashboard-root .map-grid{
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0,229,255,.045),
+            rgba(255,255,255,.015)
+        );
+
+    border:1px solid rgba(0,229,255,.12);
+}
+
+.crop-dashboard-root .map-grid::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background-image:
+        linear-gradient(
+            rgba(0,229,255,.055) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0,229,255,.055) 1px,
+            transparent 1px
+        );
+
+    background-size:40px 40px;
+
+    opacity:.35;
+}
+
+/* ==========================================
+   MAP PLACEHOLDER
+========================================== */
+
+.crop-dashboard-root .map-placeholder{
+    position:relative;
+    z-index:2;
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:15px;
+
+    font-size:22px;
+
+    font-weight:600;
+
+    color:#00e5ff;
+
+    text-align:center;
+}
+
+.crop-dashboard-root .map-icon{
+    font-size:45px;
+
+    filter:
+        drop-shadow(0 0 14px rgba(0,229,255,.65));
+}
+
+.crop-dashboard-root .map-placeholder small{
+    color:#9bdce2;
+
+    font-size:14px;
+}
+
+
+/* ==========================================
+   LEAFLET
+========================================== */
+
+.crop-dashboard-root .leaflet-container{
+    width:100%;
+    height:100%;
+    min-width:0;
+    min-height:0;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    border:1px solid rgba(0,229,255,.30);
+
+    box-shadow:
+        0 0 18px rgba(0,229,255,.18),
+        0 0 38px rgba(0,229,255,.10),
+        inset 0 0 20px rgba(0,229,255,.05);
+}
+
+.crop-dashboard-root .leaflet-container:hover{
+    transform:scale(1.005);
+
+    box-shadow:
+        0 0 25px rgba(0,229,255,.28),
+        0 0 55px rgba(0,229,255,.14),
+        inset 0 0 25px rgba(0,229,255,.08);
+}
+
+.crop-dashboard-root .leaflet-pane svg{
+    filter:
+        drop-shadow(0 0 7px rgba(0,229,255,.22));
+}
+
+.crop-dashboard-root .leaflet-interactive{
+    transition:
+        fill .25s ease,
+        fill-opacity .25s ease,
+        stroke .25s ease,
+        stroke-width .25s ease;
+}
+
+
+/* ==========================================
+   TOOLTIP & POPUP
+========================================== */
+
+.crop-dashboard-root .district-tooltip{
+    background:rgba(5,15,30,.96);
+
+    color:#e8fbff;
+
+    border:1px solid rgba(0,229,255,.75);
+
+    border-radius:8px;
+
+    box-shadow:
+        0 0 18px rgba(0,229,255,.28);
+
+    backdrop-filter:blur(8px);
+}
+
+.crop-dashboard-root .district-tooltip::before{
+    border-top-color:#00e5ff !important;
+}
+
+.crop-dashboard-root .leaflet-popup-content-wrapper{
+    background:rgba(8,16,24,.96);
+
+    color:#e8fbff;
+
+    border:1px solid rgba(0,229,255,.65);
+
+    border-radius:10px;
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:
+        0 0 20px rgba(0,229,255,.22);
+}
+
+.crop-dashboard-root .leaflet-popup-tip{
+    background:#00e5ff;
+}
+
+.crop-dashboard-root .leaflet-popup-content{
+    margin:12px 14px;
+
+    text-align:center;
+}
+
+
+ /* ==========================================
+    LIVE TICKER
+ ========================================== */
+
+.crop-dashboard-root .live-ticker{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    padding: 0 18px;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0, 229, 255, 0.07),
+            rgba(8, 24, 40, 0.65)
+        );
+
+    border: 1px solid rgba(0, 229, 255, 0.18);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.025),
+        0 0 18px rgba(0, 229, 255, 0.05);
+}
+
+.crop-dashboard-root .live-ticker-label{
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+
+    margin-right: 22px;
+
+    color: #e8fbff;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 8px rgba(0, 229, 255, 0.35);
+}
+
+.crop-dashboard-root .live-ticker-label .live-dot{
+    margin-right: 7px;
+
+    color: #39ff88;
+
+    font-size: 10px;
+
+    text-shadow:
+        0 0 8px rgba(57, 255, 136, 0.7);
+}
+
+.crop-dashboard-root .live-ticker-track{
+    flex: 1;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+}
+
+.crop-dashboard-root .live-ticker-content{
+    display: inline-flex;
+    align-items: center;
+
+    width: max-content;
+}
+
+.crop-dashboard-root .live-ticker-item{
+    display: inline-flex;
+    align-items: center;
+
+    white-space: nowrap;
+
+    color: #00e5ff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-shadow:
+        0 0 9px rgba(0, 229, 255, 0.45);
+}
+
+.crop-dashboard-root .ticker-separator{
+    margin: 0 28px;
+
+    color: rgba(255, 255, 255, 0.35);
+
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   SCROLLBARS
+========================================== */
+
+.crop-dashboard-root .kpi-container::-webkit-scrollbar, .crop-dashboard-root .analytics-container::-webkit-scrollbar{
+    width:6px;
+}
+
+.crop-dashboard-root .kpi-container::-webkit-scrollbar-thumb, .crop-dashboard-root .analytics-container::-webkit-scrollbar-thumb{
+    background:rgba(0,229,255,.30);
+
+    border-radius:20px;
+}
+
+.crop-dashboard-root .kpi-container::-webkit-scrollbar-track, .crop-dashboard-root .analytics-container::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width:1200px) {
+
+    .crop-dashboard-root .crop-dashboard-layout{
+        width: 100%;
+        min-height: 100vh;
+        height: auto;
+
+        grid-template-columns: 220px minmax(0, 1fr) 300px;
+
+        grid-template-rows:
+            auto
+            minmax(500px, auto)
+            auto
+            auto
+            auto;
+
+        grid-template-areas:
+            "header header header"
+            "left center right"
+            "summary summary summary"
+            "historical historical historical"
+            "bottom bottom bottom";
+
+        gap: 14px;
+        padding: 14px;
+        padding-bottom: 20px;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .crop-dashboard-root .left-panel, .crop-dashboard-root .center-panel, .crop-dashboard-root .right-panel, .crop-dashboard-root .bottom-panel{
+        min-width:0;
+        min-height:0;
+    }
+
+    .crop-dashboard-root .panel{
+        padding:18px;
+    }
+
+    .crop-dashboard-root .kpi-card{
+        padding:13px 14px;
+    }
+
+    .crop-dashboard-root .kpi-value{
+        font-size:24px;
+    }
+
+    .crop-dashboard-root .analytics-card{
+        padding:10px 12px;
+    }
+
+    .crop-dashboard-root .map-container{
+        padding:5px;
+    }
+
+    .crop-dashboard-root .map-grid, .crop-dashboard-root .leaflet-container, .crop-dashboard-root .telangana-map-container{
+        min-height:0;
+    }
+
+    .crop-dashboard-root .summary-cards{
+        gap:10px;
+    }
+
+    .crop-dashboard-root .summary-cards .analytics-highlight strong{
+        font-size:20px;
+    }
+}
+
+@media (max-width:700px){
+
+    .crop-dashboard-root{
+        overflow:auto;
+    }
+
+    .crop-dashboard-root .crop-dashboard-layout{
+        width:100%;
+        height:auto;
+        min-height:100vh;
+
+        display:flex;
+        flex-direction:column;
+
+        gap:14px;
+        padding:14px;
+
+        overflow:visible;
+    }
+
+    .crop-dashboard-root .dashboard-header{
+        flex-shrink:0;
+    }
+
+    .crop-dashboard-root .left-panel, .crop-dashboard-root .center-panel, .crop-dashboard-root .right-panel, .crop-dashboard-root .bottom-panel{
+        width:100%;
+        height:auto;
+        min-width:0;
+        min-height:0;
+
+        flex-shrink:0;
+    }
+
+    .crop-dashboard-root .left-panel{
+        order:1;
+    }
+
+    .crop-dashboard-root .center-panel{
+        order:2;
+        min-height:420px;
+    }
+
+    .crop-dashboard-root .right-panel{
+        order:3;
+    }
+
+    .crop-dashboard-root .bottom-panel{
+        order:4;
+        height:100px;
+    }
+
+    .crop-dashboard-root .panel{
+        width:100%;
+        min-height:0;
+        padding:18px;
+        border-radius:16px;
+    }
+
+    .crop-dashboard-root .panel h2{
+        font-size:16px;
+        margin-bottom:16px;
+    }
+
+    .crop-dashboard-root .map-container{
+        width:100%;
+        min-height:400px;
+        padding:5px;
+    }
+
+    .crop-dashboard-root .map-grid, .crop-dashboard-root .leaflet-container, .crop-dashboard-root .telangana-map-container{
+        width:100%;
+        min-height:390px;
+    }
+
+    .crop-dashboard-root .summary-cards{
+        grid-template-columns:1fr;
+        gap:12px;
+    }
+
+    .crop-dashboard-root .header-controls{
+        flex-wrap:wrap;
+        gap:10px;
+    }
+
+    .crop-dashboard-root .crop-select-wrapper{
+        width:160px;
+    }
+
+    .crop-dashboard-root .bottom-summary-panel{
+        margin-top:0;
+    }
+}
+/* ==========================================
+   ANALYTICS PANEL SCROLL
+========================================== */
+
+.crop-dashboard-root .right-panel .panel{
+    width:100%;
+    height:100%;
+    min-height:0;
+
+    display:flex;
+    flex-direction:column;
+
+    overflow:hidden;
+}
+
+.crop-dashboard-root .right-panel .panel-content{
+    flex:1;
+    min-height:0;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    padding-right:6px;
+}
+
+.crop-dashboard-root .right-panel .panel-content::-webkit-scrollbar{
+    width:5px;
+}
+
+.crop-dashboard-root .right-panel .panel-content::-webkit-scrollbar-thumb{
+    background:rgba(0,229,255,.35);
+    border-radius:10px;
+}
+
+.crop-dashboard-root .right-panel .panel-content::-webkit-scrollbar-track{
+    background:transparent;
+}
+/* ==========================================
+   TELANGANA MAP CONTAINER
+========================================== */
+
+.crop-dashboard-root .telangana-map-container{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+
+    padding: 10px;
+
+    background: rgba(5, 15, 30, 0.72);
+
+    border: 1px solid rgba(0, 229, 255, 0.22);
+    border-radius: 20px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.45),
+        0 0 25px rgba(0, 229, 255, 0.08);
+
+    overflow: hidden;
+}
+/* ==========================================
+   DARK LEAFLET MAP
+========================================== */
+
+.crop-dashboard-root .telangana-map-container .leaflet-container{
+    border-radius: 14px;
+    background: #081018;
+    overflow: hidden;
+}
+
+.crop-dashboard-root .telangana-map-container .leaflet-tile-pane{
+    filter: brightness(0.55) saturate(0.65) contrast(1.05);
+}
+/* ==========================================
+   CROP SELECTOR
+========================================== */
+
+.crop-dashboard-root .crop-selector{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.crop-dashboard-root .crop-selector-label{
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.crop-dashboard-root .crop-select-wrapper{
+    position: relative;
+    width: 180px;
+}
+
+.crop-dashboard-root .crop-select{
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+
+    padding: 9px 36px 9px 13px;
+
+    background: rgba(5, 15, 30, 0.9);
+    color: #ffffff;
+
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 10px;
+
+    outline: none;
+    cursor: pointer;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.3),
+        inset 0 0 12px rgba(0, 229, 255, 0.03);
+
+    transition: 0.2s ease;
+}
+
+.crop-dashboard-root .crop-select:hover, .crop-dashboard-root .crop-select:focus{
+    border-color: rgba(0, 229, 255, 0.7);
+
+    box-shadow:
+        0 0 14px rgba(0, 229, 255, 0.12);
+}
+
+.crop-dashboard-root .crop-select option{
+    background: #081018;
+    color: #ffffff;
+}
+
+.crop-dashboard-root .crop-select-arrow{
+    position: absolute;
+    right: 12px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #00e5ff;
+    font-size: 10px;
+
+    pointer-events: none;
+}
+/* ==========================================
+   MAP LEGEND
+========================================== */
+
+.crop-dashboard-root .map-legend{
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 1000;
+
+    min-width: 190px;
+    padding: 14px 16px;
+
+    background: rgba(5, 15, 30, 0.92);
+
+    border: 1px solid rgba(0, 229, 255, 0.28);
+    border-radius: 12px;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.45),
+        0 0 18px rgba(0, 229, 255, 0.08);
+
+    backdrop-filter: blur(8px);
+}
+
+.crop-dashboard-root .map-legend-title{
+    margin-bottom: 11px;
+
+    color: #00e5ff;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.crop-dashboard-root .map-legend-item{
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin: 7px 0;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.crop-dashboard-root .legend-dot{
+    width: 10px;
+    height: 10px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.crop-dashboard-root .legend-high{
+    background: #00a651;
+}
+
+.crop-dashboard-root .legend-medium-high{
+    background: #39b54a;
+}
+
+.crop-dashboard-root .legend-medium{
+    background: #f1c40f;
+}
+
+.crop-dashboard-root .legend-low-medium{
+    background: #f39c12;
+}
+
+.crop-dashboard-root .legend-low{
+    background: #e74c3c;
+}
+
+.crop-dashboard-root .legend-no-data{
+    background: #d9d9d9;
+}
+.crop-dashboard-root .dashboard-header{
+    grid-area: header;
+}
+
+.crop-dashboard-root .left-panel{
+    grid-area: left;
+}
+
+.crop-dashboard-root .center-panel{
+    grid-area: center;
+}
+
+.crop-dashboard-root .right-panel{
+    grid-area: right;
+}
+
+.crop-dashboard-root .bottom-panel{
+    grid-area: bottom;
+}
+/* ==========================================
+   BOTTOM SUMMARY CARDS
+========================================== */
+
+.crop-dashboard-root .bottom-summary-panel{
+    width: 100%;
+    margin-top: 0;
+    grid-column: 1 / -1;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.crop-dashboard-root .summary-cards{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+}
+
+.crop-dashboard-root .summary-cards .analytics-highlight{
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.crop-dashboard-root .summary-cards .analytics-highlight strong{
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.crop-dashboard-root .summary-cards .analytics-highlight span{
+  margin-top: 8px;
+  font-size: 13px;
+}
+/* ==========================================
+   TEXT & OVERFLOW FIX
+========================================== */
+
+.crop-dashboard-root .dashboard-header, .crop-dashboard-root .panel, .crop-dashboard-root .panel-content, .crop-dashboard-root .kpi-card, .crop-dashboard-root .analytics-card, .crop-dashboard-root .summary-cards, .crop-dashboard-root .leaderboard-row{
+    min-width:0;
+}
+
+.crop-dashboard-root .header-title, .crop-dashboard-root .header-subtitle, .crop-dashboard-root .header-updated, .crop-dashboard-root .kpi-title, .crop-dashboard-root .kpi-value, .crop-dashboard-root .kpi-subtitle, .crop-dashboard-root .analytics-value, .crop-dashboard-root .analytics-highlight strong, .crop-dashboard-root .analytics-highlight span{
+    overflow-wrap:anywhere;
+    word-break:normal;
+}
+
+.crop-dashboard-root .header-title, .crop-dashboard-root .kpi-title, .crop-dashboard-root .analytics-value{
+    max-width:100%;
+}
+/* ==========================================
+   PANEL HEIGHT FIX
+========================================== */
+
+.crop-dashboard-root .left-panel .panel, .crop-dashboard-root .center-panel .panel, .crop-dashboard-root .right-panel .panel{
+    height:100%;
+    min-height:0;
+}
+
+.crop-dashboard-root .left-panel .panel-content, .crop-dashboard-root .center-panel .panel-content, .crop-dashboard-root .right-panel .panel-content{
+    min-height:0;
+}
+
+.crop-dashboard-root .left-panel .panel-content{
+    overflow-y:auto;
+    overflow-x:hidden;
+}
+
+.crop-dashboard-root .center-panel .panel-content{
+    overflow:hidden;
+}
+
+.crop-dashboard-root .right-panel .panel-content{
+    overflow-y:auto;
+    overflow-x:hidden;
+}
+/* ==========================================
+   FINAL DESKTOP HEIGHT FIX
+========================================== */
+
+@media (min-width:1201px){
+
+    .crop-dashboard-root .center-panel .panel-content{
+        min-height:0;
+    }
+
+    .crop-dashboard-root .telangana-map-container{
+        height:100%;
+        min-height:0;
+    }
+
+    .crop-dashboard-root .center-panel .map-container{
+        flex:1;
+        min-height:0;
+    }
+
+    .crop-dashboard-root .center-panel .leaflet-container{
+        height:100%;
+        min-height:0;
+    }
+
+    .crop-dashboard-root .bottom-panel{
+        min-height:0;
+        overflow:hidden;
+    }
+
+    .crop-dashboard-root .live-ticker{
+        min-height:56px;
+    }
+}
+
+/* ==========================================
+   FINAL DASHBOARD LAYOUT
+========================================== */
+
+.crop-dashboard-root .crop-dashboard-layout{
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        260px
+        minmax(0, 1fr)
+        360px;
+
+    grid-template-rows:
+        auto
+        minmax(500px, auto)
+        auto
+        auto
+        auto;
+
+    grid-template-areas:
+        "header header header"
+        "left center right"
+        "summary summary summary"
+        "historical historical historical"
+        "bottom bottom bottom";
+
+    gap: 16px;
+
+    padding: 16px;
+    padding-bottom: 20px;
+
+    overflow-x: hidden;
+    overflow-y: visible;
+}
+
+
+/* ==========================================
+   GRID AREAS
+========================================== */
+
+.crop-dashboard-root .dashboard-header{
+    grid-area: header;
+}
+
+.crop-dashboard-root .left-panel{
+    grid-area: left;
+}
+
+.crop-dashboard-root .center-panel{
+    grid-area: center;
+}
+
+.crop-dashboard-root .right-panel{
+    grid-area: right;
+}
+
+.crop-dashboard-root .bottom-summary-panel{
+    grid-area: summary;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+
+    margin: 0;
+    overflow: visible;
+}
+
+.crop-dashboard-root .historical-trend-panel{
+    grid-area: historical;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+
+    margin: 0;
+    overflow: visible;
+}
+
+.crop-dashboard-root .bottom-panel{
+    grid-area: bottom;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+
+    margin: 0;
+    overflow: visible;
+}
+
+
+/* ==========================================
+   SUMMARY PANEL
+========================================== */
+
+.crop-dashboard-root .bottom-summary-panel > .panel{
+    width: 100%;
+    min-height: 0;
+    height: auto;
+
+    padding: 14px 18px;
+
+    overflow: visible;
+}
+
+.crop-dashboard-root .bottom-summary-panel .summary-cards{
+    width: 100%;
+    height: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.crop-dashboard-root .bottom-summary-panel .summary-cards .analytics-card{
+    min-width: 0;
+    min-height: 100px;
+    height: auto;
+}
+
+
+/* ==========================================
+   HISTORICAL TREND
+========================================== */
+
+.crop-dashboard-root .historical-trend-panel > .panel{
+    width: 100%;
+    min-height: 0;
+    height: auto;
+
+    padding: 18px;
+
+    overflow: visible;
+}
+
+.crop-dashboard-root .historical-trend-panel .historical-trend{
+    width: 100%;
+    min-height: 0;
+}
+
+.crop-dashboard-root .historical-trend-panel .historical-trend-chart{
+    width: 100%;
+    height: 350px;
+}
+
+
+/* ==========================================
+   LIVE CROP UPDATES
+========================================== */
+
+.crop-dashboard-root .bottom-panel > .panel{
+    width: 100%;
+    min-height: 0;
+    height: auto;
+
+    padding: 8px 18px;
+
+    overflow: visible;
+}
+
+.crop-dashboard-root .bottom-panel .panel h2{
+    display: none;
+}
+
+.crop-dashboard-root .bottom-panel .live-ticker{
+    width: 100%;
+    min-height: 56px;
+    height: auto;
+}
+
+
+/* ==========================================
+   PANEL HEIGHTS
+========================================== */
+
+.crop-dashboard-root .left-panel, .crop-dashboard-root .center-panel, .crop-dashboard-root .right-panel{
+    min-width: 0;
+    min-height: 0;
+}
+
+.crop-dashboard-root .left-panel .panel, .crop-dashboard-root .center-panel .panel, .crop-dashboard-root .right-panel .panel{
+    min-height: 0;
+}
+
+.crop-dashboard-root .left-panel .panel-content{
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.crop-dashboard-root .center-panel .panel-content{
+    overflow: hidden;
+}
+
+.crop-dashboard-root .right-panel .panel-content{
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+
+/* ==========================================
+   MAP
+========================================== */
+
+.crop-dashboard-root .center-panel .map-container{
+    min-height: 450px;
+}
+
+.crop-dashboard-root .center-panel .map-grid{
+    min-height: 450px;
+}
+
+.crop-dashboard-root .center-panel .leaflet-container{
+    min-height: 450px;
+}
+
+
+/* ==========================================
+   TABLET / SMALL DESKTOP
+========================================== */
+
+@media (max-width: 1200px) and (min-width: 701px) {
+
+    .crop-dashboard-root .crop-dashboard-layout{
+        width: 100%;
+        min-height: 100vh;
+        height: auto;
+
+        grid-template-columns:
+            220px
+            minmax(0, 1fr)
+            300px;
+
+        grid-template-rows:
+            auto
+            minmax(500px, auto)
+            auto
+            auto
+            auto;
+
+        grid-template-areas:
+            "header header header"
+            "left center right"
+            "summary summary summary"
+            "historical historical historical"
+            "bottom bottom bottom";
+
+        gap: 14px;
+
+        padding: 14px;
+        padding-bottom: 20px;
+
+        overflow-x: hidden;
+        overflow-y: visible;
+    }
+
+    .crop-dashboard-root .bottom-summary-panel .summary-cards{
+        gap: 10px;
+    }
+
+    .crop-dashboard-root .bottom-summary-panel .summary-cards .analytics-card{
+        min-height: 95px;
+    }
+
+    .crop-dashboard-root .center-panel .map-container, .crop-dashboard-root .center-panel .map-grid, .crop-dashboard-root .center-panel .leaflet-container{
+        min-height: 450px;
+    }
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .crop-dashboard-root{
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .crop-dashboard-root .crop-dashboard-layout{
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 14px;
+        padding: 14px;
+
+        overflow: visible;
+    }
+
+    .crop-dashboard-root .dashboard-header{
+        order: 0;
+    }
+
+    .crop-dashboard-root .left-panel{
+        order: 1;
+    }
+
+    .crop-dashboard-root .center-panel{
+        order: 2;
+        min-height: 420px;
+    }
+
+    .crop-dashboard-root .right-panel{
+        order: 3;
+    }
+
+    .crop-dashboard-root .bottom-summary-panel{
+        order: 4;
+        height: auto;
+    }
+
+    .crop-dashboard-root .historical-trend-panel{
+        order: 5;
+        height: auto;
+    }
+
+    .crop-dashboard-root .bottom-panel{
+        order: 6;
+        height: auto;
+    }
+
+    .crop-dashboard-root .bottom-summary-panel .summary-cards{
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .crop-dashboard-root .bottom-summary-panel .summary-cards .analytics-card{
+        height: auto;
+        min-height: 90px;
+    }
+
+    .crop-dashboard-root .center-panel .map-container, .crop-dashboard-root .center-panel .map-grid, .crop-dashboard-root .center-panel .leaflet-container{
+        min-height: 420px;
+    }
+}
+/* ==========================================
+   PHASE 16 — UI REGRESSION FIX
+   Map + Crop Flow
+========================================== */
+
+@media (min-width: 1201px) {
+
+    /* Keep Telangana map compact */
+    .crop-dashboard-root .telangana-map-container{
+        height: 520px;
+        min-height: 520px;
+    }
+
+    .crop-dashboard-root .telangana-map-container .leaflet-container{
+        height: 100%;
+        min-height: 0;
+    }
+
+    /* Prevent Crop Flow Sankey from being clipped */
+    .crop-dashboard-root .flow-chart-container{
+        height: 250px;
+        min-height: 250px;
+        overflow: hidden;
+    }
+}
+/* ==========================================
+   LIVE TICKER — PHASE 16 FIX
+========================================== */
+
+.crop-dashboard-root .live-ticker-track{
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.crop-dashboard-root .live-ticker-content{
+    display: inline-flex;
+    align-items: center;
+    width: max-content;
+    padding-right: 30px;
+}
+
+.crop-dashboard-root .live-ticker-item{
+    flex-shrink: 0;
+}
+/* ==========================================
+   LIVE TICKER — CONTINUOUS DISPLAY
+========================================== */
+
+.crop-dashboard-root .live-ticker-track{
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.crop-dashboard-root .live-ticker-content{
+    display: inline-flex;
+    align-items: center;
+    width: max-content;
+    animation: cropDashboardLiveTickerScroll 25s linear infinite;
+}
+
+.crop-dashboard-root .live-ticker-item{
+    flex-shrink: 0;
+}
+
+@keyframes cropDashboardLiveTickerScroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Crop-only equivalents for utility classes used by the original loading/error and diversity states. */
+.crop-dashboard-root .flex { display: flex; }
+.crop-dashboard-root .items-center { align-items: center; }
+.crop-dashboard-root .justify-center { justify-content: center; }
+.crop-dashboard-root .min-h-screen { min-height: 100vh; }
+.crop-dashboard-root .bg-slate-950 { background: #020617; }
+.crop-dashboard-root .bg-slate-900 { background: #0f172a; }
+.crop-dashboard-root .text-center { text-align: center; }
+.crop-dashboard-root .w-16 { width: 4rem; }
+.crop-dashboard-root .h-16 { height: 4rem; }
+.crop-dashboard-root .border-4 { border-width: 4px; border-style: solid; }
+.crop-dashboard-root .border-cyan-500 { border-color: #06b6d4; }
+.crop-dashboard-root .border-t-transparent { border-top-color: transparent; }
+.crop-dashboard-root .rounded-full { border-radius: 9999px; }
+.crop-dashboard-root .animate-spin { animation: cropDashboardSpin 1s linear infinite; }
+.crop-dashboard-root .mx-auto { margin-left: auto; margin-right: auto; }
+.crop-dashboard-root .mt-6 { margin-top: 1.5rem; }
+.crop-dashboard-root .text-cyan-400 { color: #22d3ee; }
+.crop-dashboard-root .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.crop-dashboard-root .font-medium { font-weight: 500; }
+.crop-dashboard-root .border { border-width: 1px; border-style: solid; }
+.crop-dashboard-root .border-red-500 { border-color: #ef4444; }
+.crop-dashboard-root .rounded-xl { border-radius: 0.75rem; }
+.crop-dashboard-root .p-8 { padding: 2rem; }
+.crop-dashboard-root .shadow-lg { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+.crop-dashboard-root .text-red-500 { color: #ef4444; }
+.crop-dashboard-root .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.crop-dashboard-root .font-bold { font-weight: 700; }
+.crop-dashboard-root .mb-3 { margin-bottom: 0.75rem; }
+.crop-dashboard-root .text-gray-300 { color: #d1d5db; }
+.crop-dashboard-root .mb-6 { margin-bottom: 1.5rem; }
+.crop-dashboard-root .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.crop-dashboard-root .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.crop-dashboard-root .rounded-lg { border-radius: 0.5rem; }
+.crop-dashboard-root .bg-cyan-500 { background: #06b6d4; }
+.crop-dashboard-root .text-black { color: #000; }
+.crop-dashboard-root .font-semibold { font-weight: 600; }
+.crop-dashboard-root .transition { transition: all 150ms ease-in-out; }
+.crop-dashboard-root [class~="hover:bg-cyan-400"]:hover { background: #22d3ee; }
+.crop-dashboard-root .text-red-400 { color: #f87171; }
+.crop-dashboard-root .p-4 { padding: 1rem; }
+.crop-dashboard-root .h-64 { height: 16rem; }
+.crop-dashboard-root .w-full { width: 100%; }
+.crop-dashboard-root [class~="h-[280px]"] { height: 280px; }
+
+@keyframes cropDashboardSpin {
+  to { transform: rotate(360deg); }
+}
