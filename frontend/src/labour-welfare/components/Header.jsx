@@ -1,9 +1,21 @@
 import emblem from "../assets/images/telangana_state_emblem.png";
 import constructionBanner from "../assets/images/telangana_dashboard_header_banner.png";
+import { Link } from "react-router-dom";
 
 function Header() {
   return (
     <header className="dashboard-header">
+      <Link
+        to="/landing"
+        className="labour-home-button"
+        aria-label="Back to portal home"
+        title="Back to portal home"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 12H5m0 0 7 7m-7-7 7-7" />
+        </svg>
+      </Link>
+
       {/* Left: Government Branding */}
       <div className="header-brand">
         <img
