@@ -16,6 +16,7 @@ const LiteracyApp = lazy(() => import("./literacy/App"));
 const EducationDashboard = lazy(() => import("./education-ev/App").then((module) => ({ default: module.EducationDashboard })));
 const EVDashboard = lazy(() => import("./education-ev/App").then((module) => ({ default: module.EVDashboard })));
 const CropDashboard = lazy(() => import("./crop-dashboard/CropDashboardEntry"));
+const LabourWelfareDashboard = lazy(() => import("./labour-welfare/LabourWelfareEntry"));
 
 function LogoutButton({ onLoggedOut }) {
   const [busy, setBusy] = useState(false);
@@ -56,6 +57,7 @@ function RequireAuth({ status, onLoggedOut, children }) {
     "/literacy",
     "/birth-death",
     "/crop-dashboard",
+    "/labour-welfare",
   ];
 
   const hideLogout = hiddenLogoutRoutes.some(
@@ -124,6 +126,14 @@ function App() {
         element={protectedRoute(
           <Suspense fallback={<div style={{ padding: "2rem", textAlign: "center" }}>Loading Crop Dashboard...</div>}>
             <CropDashboard />
+          </Suspense>
+        )}
+      />
+      <Route
+        path="/labour-welfare/*"
+        element={protectedRoute(
+          <Suspense fallback={<div style={{ padding: "2rem", textAlign: "center" }}>Loading Labour Welfare Dashboard...</div>}>
+            <LabourWelfareDashboard />
           </Suspense>
         )}
       />
