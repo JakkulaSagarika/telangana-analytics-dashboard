@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Header({
   selectedCrop,
   setSelectedCrop,
@@ -43,6 +45,17 @@ function Header({
 
   return (
     <header className="dashboard-header">
+
+      <Link
+        to="/landing"
+        className="crop-home-button"
+        aria-label="Back to portal home"
+        title="Back to portal home"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 12H5m0 0 7 7m-7-7 7-7" />
+        </svg>
+      </Link>
 
       <div className="header-brand">
 

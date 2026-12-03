@@ -82,6 +82,7 @@
     font-size: 12px;
 }
 .crop-dashboard-root .dashboard-header{
+    position:relative;
     grid-column: 1 / -1;
     display: flex;
     justify-content: space-between;
@@ -96,6 +97,40 @@
     );
     border: 1px solid rgba(0, 229, 255, 0.18);
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.crop-dashboard-root .crop-home-button{
+    width:34px;
+    height:34px;
+    flex:0 0 34px;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(0, 229, 255, 0.3);
+    border-radius:8px;
+    color:#94eafa;
+    background:#0f172a;
+    transition:background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.crop-dashboard-root .crop-home-button:hover{
+    color:#fff;
+    background:#123047;
+    border-color:rgba(0, 229, 255, 0.65);
+}
+
+.crop-dashboard-root .crop-home-button:focus-visible{
+    outline:2px solid #22d3ee;
+    outline-offset:3px;
+}
+
+.crop-dashboard-root .crop-home-button svg{
+    width:18px;
+    height:18px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
 }
 
 .crop-dashboard-root .header-title{
