@@ -68,6 +68,7 @@ INSTALLED_APPS = [
     'birthdeath.apps.BirthDeathConfig',
     'agriculture.apps.AgricultureConfig',
     'crops.apps.CropsConfig',
+    'welfare.apps.WelfareConfig',
     'literacy.apps.LiteracyConfig',
     'education.apps.EducationConfig',
     'ev.apps.EvConfig',
