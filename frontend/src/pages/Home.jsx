@@ -11,6 +11,8 @@ const dashboards = [
   { path: "/birth-death", icon: "⌂", name: "Birth & Death Dashboard", description: "Explore birth and death registrations across districts and local bodies.", tone: "peach" },
   { path: "/education", icon: "⌘", name: "Education Dashboard", description: "Explore school infrastructure, literacy, colleges, and dropout indicators.", tone: "sky" },
   { path: "/ev", icon: "ϟ", name: "EV Infrastructure Dashboard", description: "Discover charging stations, operators, and electric vehicle infrastructure.", tone: "sage" },
+  { path: "/crop-dashboard", icon: "🌾", name: "Final Crop Dashboard", description: "Explore crop acreage, production, yield, and seasonal trends across Telangana.", tone: "mint" },
+  { path: "/labour-welfare", icon: "⚒", name: "Labour Welfare Schemes Dashboard", description: "Explore labour welfare schemes, applications, district analytics, and reports.", tone: "lavender" },
 ];
 
 function Home() {

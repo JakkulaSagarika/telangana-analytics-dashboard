@@ -1,0 +1,20 @@
+.crop-dashboard-root{
+  --bg-primary: #050816;
+  --bg-secondary: #0b1120;
+  --panel: rgba(18, 26, 45, 0.65);
+
+  --cyan: #00e5ff;
+  --blue: #3b82f6;
+  --green: #22c55e;
+  --yellow: #facc15;
+  --red: #ef4444;
+  --white: #ffffff;
+
+  --border: rgba(0, 229, 255, 0.25);
+
+  --shadow:
+      0 0 15px rgba(0,229,255,.25),
+      0 0 40px rgba(0,229,255,.12);
+
+  --radius:16px;
+}
