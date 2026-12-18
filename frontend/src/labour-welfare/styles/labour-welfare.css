@@ -54,6 +54,7 @@
 
 .labour-welfare-root .dashboard-header {
   position: relative;
+  margin: 0;
   width: 100%;
   min-height: 105px;
   display: grid;
@@ -232,13 +233,20 @@
 /* Dashboard Body */
 .labour-welfare-root .dashboard-body {
   display: flex;
-  min-height: calc(100vh - 85px);
+  min-height: calc(100vh - 105px);
+  width: 100%;
 }
 
 /* Sidebar */
 .labour-welfare-root .sidebar {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  height: auto;
+  flex: 0 0 240px;
   width: 240px;
   min-width: 240px;
+  overflow: visible;
   background: #39236c;
   padding: 25px 15px;
   border-right: none;
@@ -291,6 +299,7 @@
 .labour-welfare-root .dashboard-main {
   flex: 1;
   min-width: 0;
+  width: 0;
   padding: 30px;
 }
 
