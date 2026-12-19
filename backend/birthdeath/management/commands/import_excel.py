@@ -28,7 +28,7 @@ def import_excel_data(*, replace_existing=True, stdout=None):
     ``replace_existing`` keeps the management command's original behaviour,
     while allowing application startup to seed only a new, empty database.
     """
-    file_path = Path(__file__).resolve().parents[3] / "data" / "BirthDeathData.xlsx"
+    file_path = Path(__file__).resolve().parents[4] / "Dataa" / "Dataa" / "BirthDeathData.xlsx"
     if not file_path.is_file():
         raise CommandError(f"Bundled Excel file was not found: {file_path}")
 
