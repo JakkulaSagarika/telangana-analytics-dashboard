@@ -72,7 +72,21 @@ const normalizeArray = (value) => {
 
 function HumidityAnalysis() {
 
-  const { selectedYear } = useRainfall();
+  const {
+    selectedYear,
+    setSelectedYear,
+    availableYears,
+    loadingYears,
+  } = useRainfall();
+
+  const yearOptions = availableYears
+    .map(Number)
+    .filter((year) => year >= 2018 && year <= 2022)
+    .sort((a, b) => a - b);
+
+  const handleYearChange = (event) => {
+    setSelectedYear(Number(event.target.value));
+  };
 
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
@@ -365,9 +379,19 @@ function HumidityAnalysis() {
               </p>
             </div>
 
-            <div className="humidity-year">
-              {selectedYear ?? "—"}
-            </div>
+            <select
+              className="humidity-year-select"
+              value={selectedYear || ""}
+              onChange={handleYearChange}
+              disabled={loadingYears || !yearOptions.length}
+              aria-label="Select humidity data year"
+            >
+              {yearOptions.map((year) => (
+                <option key={year} value={year}>
+                  {year}
+                </option>
+              ))}
+            </select>
           </section>
 
           <section className="humidity-kpis">
@@ -462,9 +486,19 @@ function HumidityAnalysis() {
 
           </div>
 
-          <div className="humidity-year">
-            {selectedYear}
-          </div>
+          <select
+            className="humidity-year-select"
+            value={selectedYear || ""}
+            onChange={handleYearChange}
+            disabled={loadingYears || !yearOptions.length}
+            aria-label="Select humidity data year"
+          >
+            {yearOptions.map((year) => (
+              <option key={year} value={year}>
+                {year}
+              </option>
+            ))}
+          </select>
 
         </section>
 

@@ -101,22 +101,38 @@
     text-align:center;
 }
 
-.rainfall-year-badge{
+.rainfall-year-select{
     position:absolute;
     z-index:4;
     top:50%;
     right:28px;
     transform:translateY(-50%);
-    min-width:78px;
-    padding:18px 24px;
+    min-width:110px;
+    padding:17px 38px 17px 22px;
     border:1px solid rgba(255,255,255,.9);
     border-radius:20px;
     background:rgba(255,255,255,.78);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%233678ae' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 15px center;
+    background-size:12px 8px;
     backdrop-filter:blur(12px);
     color:#3678ae;
     font-size:27px;
     font-weight:800;
     text-align:center;
+    appearance:none;
+    cursor:pointer;
+}
+
+.rainfall-year-select:focus-visible{
+    outline:2px solid #fff;
+    outline-offset:3px;
+}
+
+.rainfall-year-select option{
+    background:#fff;
+    color:#315b7d;
 }
 
 /* KPI */
@@ -692,14 +708,15 @@
         font-size:12px;
         letter-spacing:2px;
     }
-    .rainfall-year-badge{
+    .rainfall-year-select{
         top:auto;
         right:50%;
         bottom:18px;
         transform:translateX(50%);
-        min-width:65px;
-        padding:10px 22px;
-        font-size:22px;
+        min-width:90px;
+        padding:10px 32px 10px 16px;
+        background-position:right 12px center;
+        font-size:20px;
     }
     .trends-kpi-grid{grid-template-columns:repeat(2,1fr)}
     .trend-card{padding:14px}

@@ -28,6 +28,7 @@ export default function TelanganaMap() {
   const navigate = useNavigate();
 
   const geoRef = useRef(null);
+  const activeDistrictRef = useRef(null);
 
   const [geoData, setGeoData] = useState(null);
 
@@ -92,7 +93,7 @@ const onEachFeature = (feature, layer) => {
     `,
 
     {
-      sticky: true,
+      sticky: false,
       direction: "top",
       opacity: 1,
     }
@@ -104,6 +105,14 @@ const onEachFeature = (feature, layer) => {
     mouseover(e) {
 
       const current = e.target;
+      const previous = activeDistrictRef.current;
+
+      if (previous && previous !== current) {
+        previous.closeTooltip();
+        geoRef.current.resetStyle(previous);
+      }
+
+      activeDistrictRef.current = current;
 
       current.setStyle({
 
@@ -120,7 +129,12 @@ const onEachFeature = (feature, layer) => {
 
     mouseout(e) {
 
+      e.target.closeTooltip();
       geoRef.current.resetStyle(e.target);
+
+      if (activeDistrictRef.current === e.target) {
+        activeDistrictRef.current = null;
+      }
 
     },
 

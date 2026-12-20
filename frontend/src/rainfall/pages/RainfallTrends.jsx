@@ -6,10 +6,24 @@ import rainfallBackground from "../image/rainfall-dashboard-bg.png";
 const API_URL = "/api/rainfall/trends/";
 
 export default function RainfallTrends() {
-    const { selectedYear } = useRainfall();
+    const {
+        selectedYear,
+        setSelectedYear,
+        availableYears,
+        loadingYears,
+    } = useRainfall();
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
+    const yearOptions = availableYears
+        .map(Number)
+        .filter((year) => year >= 2018 && year <= 2022)
+        .sort((a, b) => a - b);
+
+    const handleYearChange = (event) => {
+        setSelectedYear(Number(event.target.value));
+    };
 
     const loadData = async (signal) => {
         try {
@@ -93,7 +107,19 @@ export default function RainfallTrends() {
                             </p>
                         </div>
 
-                        <div className="rainfall-year-badge">{selectedYear ?? "—"}</div>
+                        <select
+                            className="rainfall-year-select"
+                            value={selectedYear || ""}
+                            onChange={handleYearChange}
+                            disabled={loadingYears || !yearOptions.length}
+                            aria-label="Select rainfall data year"
+                        >
+                            {yearOptions.map((year) => (
+                                <option key={year} value={year}>
+                                    {year}
+                                </option>
+                            ))}
+                        </select>
                     </section>
 
                     <section className="trends-kpi-grid">
@@ -191,7 +217,19 @@ export default function RainfallTrends() {
                         </p>
                     </div>
 
-                    <div className="rainfall-year-badge">{selectedYear}</div>
+                    <select
+                        className="rainfall-year-select"
+                        value={selectedYear || ""}
+                        onChange={handleYearChange}
+                        disabled={loadingYears || !yearOptions.length}
+                        aria-label="Select rainfall data year"
+                    >
+                        {yearOptions.map((year) => (
+                            <option key={year} value={year}>
+                                {year}
+                            </option>
+                        ))}
+                    </select>
                 </section>
 
                 {/* KPIs */}
