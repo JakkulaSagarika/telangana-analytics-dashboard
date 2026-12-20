@@ -9,7 +9,12 @@ from openpyxl import load_workbook
 from welfare.models import Scheme, SubScheme, WorkerSchemeRecord
 
 
-FILE = Path.home() / "Downloads" / "SchemeData.xlsx"
+FILE = (
+    Path(__file__).resolve().parents[4]
+    / "Dataa"
+    / "Dataa"
+    / "SchemeData.xlsx"
+)
 
 
 def convert_value(field, value):
