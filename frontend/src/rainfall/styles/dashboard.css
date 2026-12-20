@@ -144,10 +144,14 @@
     top:50%;
     transform:translateY(-50%);
     flex-shrink:0;
-    padding:14px 20px;
-    min-width:65px;
+    padding:14px 36px 14px 20px;
+    min-width:90px;
     border-radius:14px;
     background:rgba(255,255,255,.72);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%233f73a5' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 14px center;
+    background-size:12px 8px;
     border:1px solid rgba(255,255,255,.9);
     box-shadow:0 5px 18px rgba(55,90,120,.08);
     backdrop-filter:blur(10px);
@@ -156,6 +160,18 @@
     font-weight:700;
     text-align:center;
     box-sizing:border-box;
+    appearance:none;
+    cursor:pointer;
+}
+
+.dashboard-year:focus-visible{
+    outline:2px solid #3f73a5;
+    outline-offset:3px;
+}
+
+.dashboard-year option{
+    background:#fff;
+    color:#315b7d;
 }
 
 

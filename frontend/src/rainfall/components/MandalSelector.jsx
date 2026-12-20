@@ -18,8 +18,6 @@ function MandalSelector({
 
     useEffect(() => {
         if (!district || !selectedYear) {
-            setMandals([]);
-            setPage(1);
             return;
         }
 
@@ -56,24 +54,27 @@ function MandalSelector({
                     );
                 }
 
-                const list = (
-                    result.mandals ||
-                    result.data ||
-                    []
-                )
-                    .map(item =>
-                        typeof item === "string"
-                            ? item
-                            : item.name ||
-                              item.mandal ||
-                              item.mandal_name
+                const list = Array.from(
+                    new Set(
+                        (
+                            result.mandals ||
+                            result.data ||
+                            []
+                        )
+                            .map(item =>
+                                typeof item === "string"
+                                    ? item
+                                    : item.name ||
+                                      item.mandal ||
+                                      item.mandal_name
+                            )
+                            .filter(Boolean)
                     )
-                    .filter(Boolean)
-                    .sort((a, b) =>
-                        a.localeCompare(b, undefined, {
-                            sensitivity: "base"
-                        })
-                    );
+                ).sort((a, b) =>
+                    a.localeCompare(b, undefined, {
+                        sensitivity: "base"
+                    })
+                );
 
                 setMandals(list);
                 mandalCache.set(cacheKey, list);

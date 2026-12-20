@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import {
     MapContainer,
@@ -6,20 +6,19 @@ import {
     useMap
 } from "react-leaflet";
 
-let geoJsonCache = null;
-
-import L from "leaflet";
-
 import "leaflet/dist/leaflet.css";
 
 import "../styles/district-map.css";
+
+let geoJsonCache = null;
+let geoJsonPromise = null;
 
 
 /* ============================================================
    FIT MAP TO TELANGANA
 ============================================================ */
 
-function FitMap({ geoData }) {
+function FitMap({ geoData, geoLayerRef }) {
 
     const map = useMap();
 
@@ -27,13 +26,10 @@ function FitMap({ geoData }) {
 
         if (!geoData) return;
 
-        const geoJsonLayer =
-            L.geoJSON(geoData);
-
         const bounds =
-            geoJsonLayer.getBounds();
+            geoLayerRef.current?.getBounds();
 
-        if (!bounds.isValid()) return;
+        if (!bounds?.isValid()) return;
 
 
         map.fitBounds(
@@ -44,7 +40,7 @@ function FitMap({ geoData }) {
             }
         );
 
-    }, [geoData, map]);
+    }, [geoData, geoLayerRef, map]);
 
     return null;
 }
@@ -65,44 +61,55 @@ function DistrictMap({
     const [error, setError] =
         useState("");
 
+    const geoLayerRef = useRef(null);
+
 
     /* ========================================================
        LOAD GEOJSON
     ======================================================== */
 
     useEffect(() => {
+        let isActive = true;
 
-        if (geoJsonCache) {
-            setGeoData(geoJsonCache);
-            return;
-        }
+        const loadGeoJson = () => {
+            if (geoJsonCache) {
+                return Promise.resolve(geoJsonCache);
+            }
 
-        fetch(
-            "/data/telangana_districts.geojson"
-        )
+            if (!geoJsonPromise) {
+                geoJsonPromise = fetch(
+                    "/rainfall-data/telangana_districts.geojson"
+                )
+                    .then((response) => {
+                        if (!response.ok) {
+                            throw new Error(
+                                `GeoJSON error: ${response.status}`
+                            );
+                        }
 
-            .then((response) => {
+                        return response.json();
+                    })
+                    .then((data) => {
+                        geoJsonCache = data;
+                        return data;
+                    })
+                    .catch((err) => {
+                        geoJsonPromise = null;
+                        throw err;
+                    });
+            }
 
-                if (!response.ok) {
+            return geoJsonPromise;
+        };
 
-                    throw new Error(
-                        `GeoJSON error: ${response.status}`
-                    );
-
-                }
-
-                return response.json();
-
-            })
-
+        loadGeoJson()
             .then((data) => {
-
-                geoJsonCache = data;
-                setGeoData(data);
-
+                if (isActive) {
+                    setGeoData(data);
+                }
             })
-
             .catch((err) => {
+                if (!isActive) return;
 
                 console.error(
                     "GeoJSON loading error:",
@@ -112,8 +119,11 @@ function DistrictMap({
                 setError(
                     "Unable to load Telangana district map."
                 );
-
             });
+
+        return () => {
+            isActive = false;
+        };
 
     }, []);
 
@@ -370,11 +380,13 @@ function DistrictMap({
 
                 <FitMap
                     geoData={geoData}
+                    geoLayerRef={geoLayerRef}
                 />
 
 
                 <GeoJSON
 
+                    ref={geoLayerRef}
                     data={geoData}
 
                     style={

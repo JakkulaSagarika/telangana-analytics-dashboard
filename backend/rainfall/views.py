@@ -110,19 +110,26 @@ DISTRICT_ALIASES = {
     ],
     "hanumakonda": [
         "hanumakonda",
+        "hanumakkonda",
         "hanamkonda",
     ],
-    "hyderabad": ["hyderabad"],
+    "hyderabad": ["hyderabad", "hydrabad"],
     "jagtial": ["jagtial", "jagitial"],
+    "jangaon": ["jangaon"],
     "jayashankarbhupalapally": [
+        "jayashankar",
         "jayashankarbhupalapally",
+        "jayashankar-bhupalapally",
+        "jayashankar-bhupalpally",
         "jayashankar bhupalapally",
         "jayashankar bhupalpally",
         "bhupalapally",
         "bhupalpally",
     ],
     "jogulambagadwal": [
+        "jogulamba",
         "jogulamba gadwal",
+        "jogulamba-gadwal",
         "jogulambagadwal",
         "gadwal",
     ],
@@ -134,6 +141,10 @@ DISTRICT_ALIASES = {
         "komaram bheem-asifabad",
         "komarambheemasifabad",
         "komaram bheem",
+        "kumuram bheem",
+        "kumuram bheem asifabad",
+        "kumuram bheem-asifabad",
+        "kumuram bheem - asifabad",
         "asifabad",
     ],
     "mahabubabad": ["mahabubabad", "mahbubabad"],
@@ -162,6 +173,7 @@ DISTRICT_ALIASES = {
     "rajannasircilla": [
         "rajanna sircilla",
         "rajannasircilla",
+        "rajanna-siricilla",
         "sircilla",
     ],
     "rangareddy": [
@@ -185,10 +197,15 @@ DISTRICT_ALIASES = {
         "warangal rural",
         "warangalrural",
         "warangal r",
+        "warangal",
     ],
     "warangalurban": [
         "warangal urban",
         "warangalurban",
+        "warangal (u)",
+        "hanumakonda",
+        "hanumakkonda",
+        "hanamkonda",
     ],
     "yadadribhuvanagiri": [
         "yadadri bhongir",
@@ -202,18 +219,18 @@ DISTRICT_ALIASES = {
     ],
 }
 
+DISTRICT_ALIAS_LOOKUP = {}
+for canonical, aliases in DISTRICT_ALIASES.items():
+    candidates = tuple(dict.fromkeys([canonical, *aliases]))
+    for alias in candidates:
+        DISTRICT_ALIAS_LOOKUP[normalize_district(alias)] = candidates
+
 
 # ============================================================
 # GET DISTRICT RECORDS
 # ============================================================
 
 def get_district_name_lookup():
-    cache_key = "telangana_district_name_lookup"
-    cached_lookup = cache.get(cache_key)
-
-    if cached_lookup is not None:
-        return cached_lookup
-
     district_names = list(
         RainfallRecord.objects
         .values_list("district", flat=True)
@@ -227,38 +244,7 @@ def get_district_name_lookup():
         if name
     }
 
-    alias_lookup = {}
-
-    for canonical, aliases in DISTRICT_ALIASES.items():
-        normalized_canonical = normalize_district(canonical)
-        normalized_aliases = [
-            normalize_district(alias)
-            for alias in aliases
-        ]
-
-        candidate = next(
-            (
-                actual_lookup[normalized_alias]
-                for normalized_alias in normalized_aliases
-                if normalized_alias in actual_lookup
-            ),
-            None,
-        )
-
-        if candidate:
-            alias_lookup[normalized_canonical] = candidate
-
-            for normalized_alias in normalized_aliases:
-                alias_lookup[normalized_alias] = candidate
-
-    lookup = {
-        "actual": actual_lookup,
-        "alias": alias_lookup,
-    }
-
-    cache.set(cache_key, lookup, 86400)
-
-    return lookup
+    return actual_lookup
 
 
 def get_district_records(district_name):
@@ -277,21 +263,28 @@ def get_district_records(district_name):
             requested,
         )
 
-    lookup = get_district_name_lookup()
-    actual_lookup = lookup["actual"]
-    alias_lookup = lookup["alias"]
+    alias_names = DISTRICT_ALIAS_LOOKUP.get(normalized)
+    if alias_names:
+        alias_filter = Q()
+        for alias in alias_names:
+            alias_filter |= Q(district__iexact=alias)
+
+        records = RainfallRecord.objects.filter(alias_filter)
+        actual_district = (
+            records
+            .values_list("district", flat=True)
+            .distinct()
+            .order_by("district")
+            .first()
+        )
+
+        if actual_district:
+            return records, actual_district
+
+    actual_lookup = get_district_name_lookup()
 
     if normalized in actual_lookup:
         actual_district = actual_lookup[normalized]
-        return (
-            RainfallRecord.objects.filter(
-                district__iexact=actual_district
-            ),
-            actual_district,
-        )
-
-    if normalized in alias_lookup:
-        actual_district = alias_lookup[normalized]
         return (
             RainfallRecord.objects.filter(
                 district__iexact=actual_district
@@ -561,7 +554,7 @@ def district_list(request):
 # ============================================================
 
 @api_view(["GET"])
-@cache_page(86400)
+@cache_page(86400, key_prefix="district-alias-v5")
 def mandal_list(request):
 
     year = get_selected_year(request)
@@ -613,7 +606,7 @@ def mandal_list(request):
 # ============================================================
 
 @api_view(["GET"])
-@cache_page(86400)
+@cache_page(86400, key_prefix="district-alias-v5")
 def district_analysis(
     request,
     district_name
@@ -778,7 +771,7 @@ def district_analysis(
 # ============================================================
 
 @api_view(["GET"])
-@cache_page(86400)
+@cache_page(86400, key_prefix="district-alias-v5")
 def mandal_analysis(
     request,
     district_name,

@@ -10,11 +10,38 @@ import DailyRainfallPanel from "../components/DailyRainfallPanel";
 
 function Dashboard() {
 
-    const { selectedYear } = useRainfall();
+    const {
+        selectedYear,
+        setSelectedYear,
+        availableYears,
+        loadingYears,
+    } = useRainfall();
 
-    const [selectedDate, setSelectedDate] = useState(null);
+    const [dateSelection, setDateSelection] = useState({
+        year: selectedYear,
+        date: null,
+    });
 
     const dailyPanelRef = useRef(null);
+
+    const selectedDate = dateSelection.year === selectedYear
+        ? dateSelection.date
+        : null;
+
+    const yearOptions = availableYears
+        .map(Number)
+        .filter((year) => year >= 2018 && year <= 2022)
+        .sort((a, b) => a - b);
+
+    const handleYearChange = (event) => {
+        const year = Number(event.target.value);
+
+        setDateSelection({
+            year,
+            date: null,
+        });
+        setSelectedYear(year);
+    };
 
 
     const handleDateSelect = (date) => {
@@ -26,7 +53,10 @@ function Dashboard() {
             selectedYear
         );
 
-        setSelectedDate(date);
+        setDateSelection({
+            year: selectedYear,
+            date,
+        });
 
         setTimeout(() => {
 
@@ -87,9 +117,19 @@ function Dashboard() {
                     </div>
 
 
-                    <div className="dashboard-year">
-                        {selectedYear}
-                    </div>
+                    <select
+                        className="dashboard-year"
+                        value={selectedYear || ""}
+                        onChange={handleYearChange}
+                        disabled={loadingYears || !yearOptions.length}
+                        aria-label="Select rainfall data year"
+                    >
+                        {yearOptions.map((year) => (
+                            <option key={year} value={year}>
+                                {year}
+                            </option>
+                        ))}
+                    </select>
 
                 </section>
 
