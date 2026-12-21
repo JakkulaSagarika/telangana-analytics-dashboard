@@ -171,9 +171,25 @@ function LiteracyDashboard() {
   // PIE COLORS
   // =========================================================
 
+  // Chart color palettes
   const COLORS = [
-    "#0F766E",
-    "#14B8A6",
+    "#2563EB", // Male
+    "#F97316", // Female
+  ];
+
+  const DISTRICT_COLORS = [
+    "#2563EB", "#F97316", "#16A34A", "#9333EA",
+    "#E11D48", "#0891B2", "#CA8A04", "#DB2777",
+    "#4F46E5", "#65A30D", "#EA580C", "#0D9488",
+    "#7C3AED", "#D946EF", "#0284C7", "#A16207",
+  ];
+
+  const TOP_COLORS = [
+    "#15803D", "#16A34A", "#22C55E", "#4ADE80", "#86EFAC",
+  ];
+
+  const BOTTOM_COLORS = [
+    "#B91C1C", "#DC2626", "#EA580C", "#F97316", "#FB923C",
   ];
 
   // =========================================================
@@ -595,15 +611,7 @@ function LiteracyDashboard() {
       <div className="map-container">
 
         <LiteracyMap
-          selectedDistrict={
-            selectedDistrict
-          }
-          setSelectedDistrict={
-            setSelectedDistrict
-          }
-          literacyData={
-            stats.data
-          }
+         literacyData={stats.data}
         />
 
       </div>
@@ -649,14 +657,20 @@ function LiteracyDashboard() {
 
               <Bar
                 dataKey="overall"
-                fill="#0F766E"
                 radius={[
                   6,
                   6,
                   0,
                   0,
                 ]}
-              />
+              >
+                {chartData.map((entry, index) => (
+                  <Cell
+                    key={`district-${index}`}
+                    fill={DISTRICT_COLORS[index % DISTRICT_COLORS.length]}
+                  />
+                ))}
+              </Bar>
 
             </BarChart>
 
@@ -751,10 +765,14 @@ function LiteracyDashboard() {
 
               <Tooltip />
 
-              <Bar
-                dataKey="overall"
-                fill="#14B8A6"
-              />
+              <Bar dataKey="overall">
+                {topDistricts.map((entry, index) => (
+                  <Cell
+                    key={`top-${index}`}
+                    fill={TOP_COLORS[index % TOP_COLORS.length]}
+                  />
+                ))}
+              </Bar>
 
             </BarChart>
 
@@ -795,10 +813,14 @@ function LiteracyDashboard() {
 
               <Tooltip />
 
-              <Bar
-                dataKey="overall"
-                fill="#EF4444"
-              />
+              <Bar dataKey="overall">
+                {bottomDistricts.map((entry, index) => (
+                  <Cell
+                    key={`bottom-${index}`}
+                    fill={BOTTOM_COLORS[index % BOTTOM_COLORS.length]}
+                  />
+                ))}
+              </Bar>
 
             </BarChart>
 
@@ -1027,14 +1049,16 @@ function LiteracyDashboard() {
                     <Bar
                       dataKey="overall"
                       name="Overall Literacy"
-                      fill="#0F766E"
                       radius={[
                         8,
                         8,
                         0,
                         0,
                       ]}
-                    />
+                    >
+                      <Cell fill="#2563EB" />
+                      <Cell fill="#F97316" />
+                    </Bar>
 
                   </BarChart>
 
@@ -1259,7 +1283,7 @@ function LiteracyDashboard() {
                     <Bar
                       dataKey="male"
                       name="Male"
-                      fill="#0F766E"
+                      fill="#2563EB"
                       radius={[
                         6,
                         6,
@@ -1271,7 +1295,7 @@ function LiteracyDashboard() {
                     <Bar
                       dataKey="female"
                       name="Female"
-                      fill="#14B8A6"
+                      fill="#F97316"
                       radius={[
                         6,
                         6,
