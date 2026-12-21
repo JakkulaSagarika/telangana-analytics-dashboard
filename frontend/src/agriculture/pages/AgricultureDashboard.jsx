@@ -9,6 +9,12 @@ import {
   ResponsiveContainer,
   BarChart,
   Bar,
+  LineChart,
+  Line,
+  AreaChart,
+  Area,
+  ScatterChart,
+  Scatter,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -17,8 +23,13 @@ import {
   PieChart,
   Pie,
   Cell,
+  RadarChart,
+  Radar,
+  PolarGrid,
+  PolarAngleAxis,
+  PolarRadiusAxis,
   Treemap,
-} from "recharts";
+} from "recharts"
 
 const API = "/api/agriculture/summary/";
 
@@ -762,6 +773,12 @@ function FourYearAnalytics({ comparisonData, loading }) {
     .slice(0, 8);
 
   const years = yearRows.map((r) => r.year);
+  const maxCropArea = Math.max(
+  1,
+  ...cropArea.flatMap((crop) =>
+    years.map((year) => num(crop[year]))
+  )
+);
 
   return (
     <section style={sectionStyle}>
@@ -772,78 +789,357 @@ function FourYearAnalytics({ comparisonData, loading }) {
         </p>
       </div>
 
+      
+      {/* ROW 1 - LINE AND AREA CHARTS */}
       <div className="agri-chart-grid">
-        <ChartCard icon="🌾" title="Total Production — 4-Year Trend" subtitle="Overall production across the four agriculture years">
+
+        {/* TOTAL PRODUCTION - LINE CHART */}
+        <ChartCard
+          icon="🌾"
+          title="Total Production — 4-Year Trend"
+          subtitle="Overall production across the four agriculture years"
+        >
           <ResponsiveContainer width="100%" height={320}>
-            <BarChart data={yearRows} margin={{ top: 15, right: 20, left: 10, bottom: 15 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#D5E3D4" />
-              <XAxis dataKey="year" tick={{ fill: DARK_GREEN }} />
+            <LineChart
+              data={yearRows}
+              margin={{ top: 20, right: 25, left: 10, bottom: 15 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke="#D5E3D4"
+              />
+              <XAxis
+                dataKey="year"
+                tick={{ fill: DARK_GREEN }}
+              />
+              <YAxis
+                tick={{ fill: DARK_GREEN }}
+                tickFormatter={formatNumber}
+              />
+              <Tooltip
+                formatter={(value) => [
+                  formatNumber(value),
+                  "Production"
+                ]}
+              />
+              <Legend />
+              <Line
+                type="monotone"
+                dataKey="production"
+                name="Total Production"
+                stroke={GREEN}
+                strokeWidth={3}
+                dot={{
+                  r: 6,
+                  fill: DARK_GREEN,
+                  stroke: "#FFFFFF",
+                  strokeWidth: 2
+                }}
+                activeDot={{ r: 9 }}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </ChartCard>
+
+        {/* TOTAL AREA - AREA CHART */}
+        <ChartCard
+          icon="🌱"
+          title="Total Area — 4-Year Trend"
+          subtitle="Overall cultivated area across the four years"
+        >
+          <ResponsiveContainer width="100%" height={320}>
+            <AreaChart
+              data={yearRows}
+              margin={{ top: 20, right: 25, left: 10, bottom: 15 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke="#D5E3D4"
+              />
+              <XAxis
+                dataKey="year"
+                tick={{ fill: DARK_GREEN }}
+              />
+              <YAxis
+                tick={{ fill: DARK_GREEN }}
+                tickFormatter={formatNumber}
+              />
+              <Tooltip
+                formatter={(value) => [
+                  formatNumber(value),
+                  "Cultivated Area"
+                ]}
+              />
+              <Legend />
+              <Area
+                type="monotone"
+                dataKey="area"
+                name="Total Area"
+                stroke={GREEN}
+                strokeWidth={3}
+                fill={LIGHT_GREEN}
+                fillOpacity={0.45}
+                activeDot={{ r: 7 }}
+              />
+            </AreaChart>
+          </ResponsiveContainer>
+        </ChartCard>
+
+      </div>
+
+      {/* ROW 2 - SCATTER AND GROUPED BAR CHARTS */}
+      <div className="agri-chart-grid">
+
+        {/* PRODUCTION VS AREA - SCATTER CHART */}
+        <ChartCard
+          icon="📈"
+          title="Production vs Area — 4 Years"
+          subtitle="Relationship between cultivated area and total production"
+        >
+          <ResponsiveContainer width="100%" height={320}>
+            <ScatterChart
+              margin={{ top: 15, right: 25, left: 20, bottom: 35 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke="#D5E3D4"
+              />
+
+              <XAxis
+                type="number"
+                dataKey="area"
+                name="Total Area"
+                tick={{ fill: DARK_GREEN, fontSize: 11 }}
+                tickFormatter={formatNumber}
+                label={{
+                  value: "Total Cultivated Area",
+                  position: "insideBottom",
+                  offset: -15,
+                  fill: DARK_GREEN
+                }}
+              />
+
+              <YAxis
+                type="number"
+                dataKey="production"
+                name="Total Production"
+                tick={{ fill: DARK_GREEN, fontSize: 11 }}
+                tickFormatter={formatNumber}
+              />
+
+              <Tooltip
+                cursor={{ strokeDasharray: "3 3" }}
+                formatter={(value, name) => [
+                  formatNumber(value),
+                  name
+                ]}
+                labelFormatter={(_, payload) =>
+                  payload?.[0]?.payload?.year
+                    ? `Agriculture Year: ${payload[0].payload.year}`
+                    : ""
+                }
+              />
+
+              <Legend
+  verticalAlign="top"
+  align="center"
+  height={30}
+  wrapperStyle={{ paddingBottom: 8 }}
+/>
+
+              {years.map((year, index) => (
+                <Scatter
+                  key={year}
+                  name={year}
+                  data={[yearRows[index]]}
+                  fill={CHART_COLORS[index % CHART_COLORS.length]}
+                />
+              ))}
+
+            </ScatterChart>
+          </ResponsiveContainer>
+        </ChartCard>
+
+        {/* TOP CROPS - GROUPED BAR CHART */}
+        <ChartCard
+          icon="🌾"
+          title="Top Crops — Production Across 4 Years"
+          subtitle="Same major crops compared year by year"
+        >
+          <ResponsiveContainer width="100%" height={320}>
+            <BarChart
+              data={cropProduction}
+              margin={{ top: 15, right: 20, left: 10, bottom: 70 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke="#D5E3D4"
+              />
+
+              <XAxis
+                dataKey="name"
+                angle={-30}
+                textAnchor="end"
+                interval={0}
+                height={75}
+                tick={{ fill: DARK_GREEN, fontSize: 11 }}
+              />
+
               <YAxis tick={{ fill: DARK_GREEN }} />
-              <Tooltip formatter={(v) => formatNumber(v)} />
-              <Bar dataKey="production" name="Production" fill={GREEN} radius={[6, 6, 0, 0]} />
+
+              <Tooltip
+                formatter={(value) => formatNumber(value)}
+              />
+
+              <Legend />
+
+              {years.map((year, index) => (
+                <Bar
+                  key={year}
+                  dataKey={year}
+                  name={year}
+                  fill={CHART_COLORS[index % CHART_COLORS.length]}
+                />
+              ))}
+
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
 
-        <ChartCard icon="🌱" title="Total Area — 4-Year Trend" subtitle="Overall cultivated area across the four years">
-          <ResponsiveContainer width="100%" height={320}>
-            <BarChart data={yearRows} margin={{ top: 15, right: 20, left: 10, bottom: 15 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#D5E3D4" />
-              <XAxis dataKey="year" tick={{ fill: DARK_GREEN }} />
-              <YAxis tick={{ fill: DARK_GREEN }} />
-              <Tooltip formatter={(v) => formatNumber(v)} />
-              <Bar dataKey="area" name="Area" fill={LIGHT_GREEN} radius={[6, 6, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </ChartCard>
       </div>
 
       <div className="agri-chart-grid">
-        <ChartCard icon="📈" title="Production vs Area — 4 Years" subtitle="Combined comparison of total area and production">
-          <ResponsiveContainer width="100%" height={320}>
-            <BarChart data={yearRows} margin={{ top: 15, right: 20, left: 10, bottom: 15 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#D5E3D4" />
-              <XAxis dataKey="year" tick={{ fill: DARK_GREEN }} />
-              <YAxis tick={{ fill: DARK_GREEN }} />
-              <Tooltip formatter={(v) => formatNumber(v)} />
-              <Legend />
-              <Bar dataKey="area" name="Area" fill={LIGHT_GREEN} radius={[5, 5, 0, 0]} />
-              <Bar dataKey="production" name="Production" fill={GREEN} radius={[5, 5, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </ChartCard>
+       
+<ChartCard
+  icon="🌿"
+  title="Top Crops — Area Across 4 Years"
+  subtitle="Heatmap showing cultivated area variations across agriculture years"
+>
+  <div
+    style={{
+      width: "100%",
+      height: "100%",
+      overflow: "auto",
+      padding: "5px 0"
+    }}
+  >
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: `minmax(115px, 1.5fr) repeat(${years.length}, minmax(48px, 1fr))`,
+        gap: 6,
+        alignItems: "center",
+        minWidth: 350
+      }}
+    >
 
-        <ChartCard icon="🌾" title="Top Crops — Production Across 4 Years" subtitle="Same major crops compared year by year">
-          <ResponsiveContainer width="100%" height={320}>
-            <BarChart data={cropProduction} margin={{ top: 15, right: 20, left: 10, bottom: 70 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#D5E3D4" />
-              <XAxis dataKey="name" angle={-30} textAnchor="end" interval={0} height={75} tick={{ fill: DARK_GREEN, fontSize: 11 }} />
-              <YAxis tick={{ fill: DARK_GREEN }} />
-              <Tooltip formatter={(v) => formatNumber(v)} />
-              <Legend />
-              {years.map((year, i) => (
-                <Bar key={year} dataKey={year} name={year} fill={CHART_COLORS[i % CHART_COLORS.length]} />
-              ))}
-            </BarChart>
-          </ResponsiveContainer>
-        </ChartCard>
+      {/* HEADER */}
+      <div
+        style={{
+          fontWeight: 700,
+          color: DARK_GREEN,
+          fontSize: 12
+        }}
+      >
+        Crop Category
       </div>
 
-      <div className="agri-chart-grid">
-        <ChartCard icon="🌿" title="Top Crops — Area Across 4 Years" subtitle="Cultivated area comparison for major crops">
-          <ResponsiveContainer width="100%" height={320}>
-            <BarChart data={cropArea} margin={{ top: 15, right: 20, left: 10, bottom: 70 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#D5E3D4" />
-              <XAxis dataKey="name" angle={-30} textAnchor="end" interval={0} height={75} tick={{ fill: DARK_GREEN, fontSize: 11 }} />
-              <YAxis tick={{ fill: DARK_GREEN }} />
-              <Tooltip formatter={(v) => formatNumber(v)} />
-              <Legend />
-              {years.map((year, i) => (
-                <Bar key={year} dataKey={year} name={year} fill={CHART_COLORS[(i + 3) % CHART_COLORS.length]} />
-              ))}
-            </BarChart>
-          </ResponsiveContainer>
-        </ChartCard>
+      {years.map((year) => (
+        <div
+          key={year}
+          style={{
+            textAlign: "center",
+            fontWeight: 700,
+            color: DARK_GREEN,
+            fontSize: 11
+          }}
+        >
+          {year}
+        </div>
+      ))}
+
+      {/* HEATMAP ROWS */}
+      {cropArea.map((crop) => (
+        <>
+          <div
+            key={`${crop.name}-label`}
+            title={crop.name}
+            style={{
+              color: DARK_GREEN,
+              fontWeight: 600,
+              fontSize: 11,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap"
+            }}
+          >
+            {crop.name}
+          </div>
+
+          {years.map((year) => {
+            const value = num(crop[year]);
+            const intensity = value / maxCropArea;
+
+            return (
+              <div
+                key={`${crop.name}-${year}`}
+                title={`${crop.name} | ${year}: ${formatNumber(value)}`}
+                style={{
+                  height: 27,
+                  borderRadius: 5,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: `rgba(78, 143, 104, ${0.12 + intensity * 0.88})`,
+                  color: intensity > 0.48 ? "#FFFFFF" : DARK_GREEN,
+                  fontSize: 10,
+                  fontWeight: 600,
+                  cursor: "default",
+                  transition: "all 0.2s ease"
+                }}
+              >
+                {formatNumber(value)}
+              </div>
+            );
+          })}
+        </>
+      ))}
+
+    </div>
+
+    {/* HEATMAP LEGEND */}
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        gap: 8,
+        marginTop: 15,
+        color: GREEN,
+        fontSize: 11
+      }}
+    >
+      <span>Lower Area</span>
+
+      {[0.15, 0.35, 0.55, 0.75, 1].map((opacity) => (
+        <div
+          key={opacity}
+          style={{
+            width: 19,
+            height: 13,
+            borderRadius: 3,
+            background: `rgba(78, 143, 104, ${opacity})`
+          }}
+        />
+      ))}
+
+      <span>Higher Area</span>
+    </div>
+  </div>
+</ChartCard>
+
+
+
 
         <ChartCard icon="📊" title="Production Trend" subtitle="Year-to-year change in total production">
           <ResponsiveContainer width="100%" height={320}>
